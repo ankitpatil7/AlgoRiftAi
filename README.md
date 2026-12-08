@@ -1,4 +1,4 @@
-# CortexAI — Multi-Agent AI Platform
+# AlgoRift Multi-Agent AI Platform
 
 A full-stack multi-agent AI web application featuring automatic intent routing via **LangGraph**, specialized AI agents (Chat, Web Search, Coding Artifacts, PDF/PPT Generation, PDF RAG, Image Generation & Analysis), **Firebase Google Auth / Guest Login**, **Redis-backed sessions & rate limiting**, and **Razorpay credit billing**.
 
