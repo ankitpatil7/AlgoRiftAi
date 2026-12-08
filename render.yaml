@@ -1,0 +1,92 @@
+services:
+  - type: web
+    name: cortexai-gateway
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/gateway/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: AUTH_SERVICE
+        value: http://cortexai-auth:8001
+      - key: CHAT_SERVICE
+        value: http://cortexai-chat:8002
+      - key: AGENT_SERVICE
+        value: http://cortexai-agent:8003
+      - key: BILLING_SERVICE
+        value: http://cortexai-billing:8004
+      - key: FRONTEND_URL
+        value: https://cortexai.vercel.app
+      - key: REDIS_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+  - type: pserv
+    name: cortexai-auth
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/services/auth/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8001
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+  - type: pserv
+    name: cortexai-chat
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/services/chat/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8002
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+  - type: pserv
+    name: cortexai-agent
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/services/agent/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8003
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CHAT_SERVICE
+        value: http://cortexai-chat:8002
+      - key: AUTH_SERVICE
+        value: http://cortexai-auth:8001
+      - key: NODE_ENV
+        value: production
+
+  - type: pserv
+    name: cortexai-billing
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/services/billing/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8004
+      - key: MONGODB_URI
+        sync: false
+      - key: AUTH_SERVICE
+        value: http://cortexai-auth:8001
+      - key: NODE_ENV
+        value: production
