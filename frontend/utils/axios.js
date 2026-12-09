@@ -1,9 +1,34 @@
 import axios from "axios";
 
-const api=axios.create({
-    baseURL:import.meta.env.VITE_SERVER_URL,
-    withCredentials:true
-})
+const serverUrl = (import.meta.env.VITE_SERVER_URL || "").trim();
 
-export default api
+const api = axios.create({
+  baseURL: serverUrl,
+  withCredentials: true,
+});
 
+api.interceptors.response.use(
+  (response) => {
+    const contentType = response?.headers?.["content-type"] || "";
+    const isHtmlString =
+      typeof response?.data === "string" &&
+      (contentType.includes("text/html") ||
+        response.data.trim().toLowerCase().startsWith("<!doctype") ||
+        response.data.trim().toLowerCase().startsWith("<html"));
+
+    if (isHtmlString) {
+      return Promise.reject(
+        new Error(
+          serverUrl
+            ? "Backend returned HTML instead of JSON. Check VITE_SERVER_URL."
+            : "Backend URL (VITE_SERVER_URL) is not configured."
+        )
+      );
+    }
+
+    return response;
+  },
+  (error) => Promise.reject(error)
+);
+
+export default api;

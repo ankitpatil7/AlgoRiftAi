@@ -16,7 +16,8 @@ function SideBar({ onOpenDevelopers, onOpenGoogleLogin }) {
     const [collapsed, setCollapsed] = useState(false)
     const dispatch = useDispatch()
     const [imageError, setImageError] = useState(false)
-    const { conversations, selectedConversation } = useSelector(state => state.conversation)
+    const { conversations: rawConversations, selectedConversation } = useSelector(state => state.conversation)
+    const conversations = Array.isArray(rawConversations) ? rawConversations : []
     const { userData } = useSelector(state => state.user)
     const [showBilling,setShowBilling]=useState(false)
     const [mobileOpen,setMobileOpen]=useState(false)
@@ -56,6 +57,7 @@ function SideBar({ onOpenDevelopers, onOpenGoogleLogin }) {
                         const isActive = selectedConversation?._id == conv?._id
                         return (
                             <div
+                                key={conv?._id || i}
                                 onClick={() => dispatch(setSelectedConversation(conv))}
                                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
@@ -163,10 +165,11 @@ function SideBar({ onOpenDevelopers, onOpenGoogleLogin }) {
 
 
                 <div className='flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-                    {conversations?.map((conv, i) => {
+                    {conversations.map((conv, i) => {
                         const isActive = selectedConversation?._id == conv?._id
                         return (
                             <div
+                                key={conv?._id || i}
                                 onClick={() => dispatch(setSelectedConversation(conv))}
                                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
