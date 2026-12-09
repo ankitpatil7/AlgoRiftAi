@@ -196,5 +196,7 @@ flowchart TD
 
 ## 7. Deployment Architecture
 
-- **Frontend (`vercel.json`, `frontend/vercel.json`)**: Deployed as a static Vite SPA on Vercel with SPA rewrite rules and `VITE_SERVER_URL` pointing to the public Gateway URL.
-- **Backend (`render.yaml`, `backend/docker-compose.prod.yml`)**: Five containerized services (`gateway` exposed publicly on `:8000`; `auth`, `chat`, `agent`, `billing` on private network `:8001`–`:8004`) backed by **MongoDB Atlas** and **Upstash Redis**.
+- **Frontend (`vercel.json`, `frontend/vercel.json`)**: Deployed as a Vite SPA on **Vercel** (`https://algorift--ai.vercel.app`) with SPA rewrite rules and `VITE_SERVER_URL` pointing to the live Railway Gateway URL (`https://backend-production-756140fb.up.railway.app`).
+- **Backend (`backend/Dockerfile`, `backend/start-prod.js`, `render.yaml`, `backend/docker-compose.prod.yml`)**:
+  - **Railway Production (`algoriftai`)**: Runs `backend` via `backend/Dockerfile` + `backend/start-prod.js` (exposing Gateway on `$PORT` and routing internally to `auth` on `18001`, `chat` on `18002`, `agent` on `18003`, `billing` on `18004`), backed by Railway managed **MongoDB** and **Redis** services with persistent volumes.
+  - **Render / Multi-Container Compose**: Alternative multi-service deployment templates (`render.yaml`, `backend/docker-compose.prod.yml`) for deploying each microservice in its own container.
