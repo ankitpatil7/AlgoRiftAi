@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUserdata } from '../redux/userSlice'
 import { loginWithGoogle } from '../features/loginWithGoogle'
@@ -117,7 +117,7 @@ export default function GoogleLoginModal({ isOpen, onClose }) {
             <span>Sign in with Google</span>
           </h2>
           <p className='text-xs text-slate-400 mt-1'>
-            Choose an account to continue to <span className='text-indigo-400 font-semibold'>CortexAI</span>
+            Choose an account to continue to <span className='text-indigo-400 font-semibold'>AlgoRiftAI</span>
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function GoogleLoginModal({ isOpen, onClose }) {
                   <div className='flex-1 min-w-0'>
                     <div className='text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors flex items-center gap-1.5'>
                       <span>{acc.name}</span>
-                      <span className='text-[10px] text-slate-500 font-normal hidden sm:inline'>• {acc.role}</span>
+                      <span className='text-[10px] text-slate-500 font-normal hidden sm:inline'>â€¢ {acc.role}</span>
                     </div>
                     <div className='text-xs text-slate-400 truncate'>{acc.email}</div>
                   </div>

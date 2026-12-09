@@ -1,7 +1,7 @@
-services:
+﻿services:
   mongo:
     image: mongo:latest
-    container_name: cortexai-mongo
+    container_name: AlgoRiftAI-mongo
     ports:
       - "27017:27017"
     volumes:
@@ -10,7 +10,7 @@ services:
 
   redis:
     image: redis:alpine
-    container_name: cortexai-redis
+    container_name: AlgoRiftAI-redis
     ports:
       - "6379:6379"
     restart: always
@@ -19,12 +19,12 @@ services:
     build:
       context: .
       dockerfile: ./services/auth/Dockerfile
-    container_name: cortexai-auth
+    container_name: AlgoRiftAI-auth
     ports:
       - "8001:8001"
     environment:
       - PORT=8001
-      - MONGODB_URI=mongodb://mongo:27017/cortexai
+      - MONGODB_URI=mongodb://mongo:27017/AlgoRiftAI
       - REDIS_URL=redis://redis:6379
       - NODE_ENV=production
     depends_on:
@@ -36,12 +36,12 @@ services:
     build:
       context: .
       dockerfile: ./services/chat/Dockerfile
-    container_name: cortexai-chat
+    container_name: AlgoRiftAI-chat
     ports:
       - "8002:8002"
     environment:
       - PORT=8002
-      - MONGODB_URI=mongodb://mongo:27017/cortexai
+      - MONGODB_URI=mongodb://mongo:27017/AlgoRiftAI
       - REDIS_URL=redis://redis:6379
       - NODE_ENV=production
     depends_on:
@@ -53,12 +53,12 @@ services:
     build:
       context: .
       dockerfile: ./services/agent/Dockerfile
-    container_name: cortexai-agent
+    container_name: AlgoRiftAI-agent
     ports:
       - "8003:8003"
     environment:
       - PORT=8003
-      - MONGODB_URI=mongodb://mongo:27017/cortexai
+      - MONGODB_URI=mongodb://mongo:27017/AlgoRiftAI
       - REDIS_URL=redis://redis:6379
       - CHAT_SERVICE=http://chat:8002
       - AUTH_SERVICE=http://auth:8001
@@ -76,12 +76,12 @@ services:
     build:
       context: .
       dockerfile: ./services/billing/Dockerfile
-    container_name: cortexai-billing
+    container_name: AlgoRiftAI-billing
     ports:
       - "8004:8004"
     environment:
       - PORT=8004
-      - MONGODB_URI=mongodb://mongo:27017/cortexai
+      - MONGODB_URI=mongodb://mongo:27017/AlgoRiftAI
       - AUTH_SERVICE=http://auth:8001
       - NODE_ENV=production
     depends_on:
@@ -92,7 +92,7 @@ services:
     build:
       context: .
       dockerfile: ./gateway/Dockerfile
-    container_name: cortexai-gateway
+    container_name: AlgoRiftAI-gateway
     ports:
       - "8000:8000"
     environment:

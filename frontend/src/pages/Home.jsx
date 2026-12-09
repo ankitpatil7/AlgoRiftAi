@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import api from '../../utils/axios'
 import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from 'react-redux';
@@ -65,9 +65,9 @@ function Home({ onOpenDevelopers }) {
                         <div className='flex flex-col gap-1.5'>
                             <div className='inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400'>
                                 <span className='w-2 h-2 rounded-full bg-indigo-400 animate-pulse' />
-                                CortexAI Intelligence
+                                AlgoRiftAI Intelligence
                             </div>
-                            <h2 className='text-[19px] font-bold text-slate-100 tracking-tight'>Welcome to CortexAI</h2>
+                            <h2 className='text-[19px] font-bold text-slate-100 tracking-tight'>Welcome to AlgoRiftAI</h2>
                             <p className='text-[13px] text-slate-400 leading-relaxed'>Sign in to save your conversation history, or continue instantly as a guest.</p>
                         </div>
 

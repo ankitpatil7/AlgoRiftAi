@@ -1,4 +1,4 @@
-import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages"
+﻿import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages"
 import { getModel } from "../config/llmModels.js"
 import { getMemory } from "../config/memory.js"
 import { deductCredits } from "../utils/deductCredits.js"
@@ -39,31 +39,31 @@ const generateChatFallback = async (prompt = "", searchResults = []) => {
     // 1. If search results exist, format them
     if (searchResults && searchResults.length > 0) {
         const formatted = searchResults.map((r, i) => `### ${i + 1}. [${r.title}](${r.url || '#'})\n${r.content || ''}\n`).join('\n')
-        return `# 🔍 Search Results for "${prompt}"\n\n${formatted}\n---\n> 💡 *Live search powered by CortexAI.*`
+        return `# ðŸ” Search Results for "${prompt}"\n\n${formatted}\n---\n> ðŸ’¡ *Live search powered by AlgoRiftAI.*`
     }
 
     // 2. Greetings
     if (p.includes("hello") || p.includes("hi") || p.includes("hey")) {
-        return `# 👋 Hello! I'm CortexAI
+        return `# ðŸ‘‹ Hello! I'm AlgoRiftAI
 
-I am your multi-agent AI assistant. All microservices are **online and ready**! 🚀
+I am your multi-agent AI assistant. All microservices are **online and ready**! ðŸš€
 
-### 🛠️ What would you like to do?
-- **💬 Chat**: Ask me any question (science, history, sports, technology, general knowledge).
-- **💻 Coding**: Generate responsive web applications with live interactive previews in the Artifact panel.
-- **🎨 Vision**: Generate realistic AI images via Pollinations.ai.
-- **📄 PDF / PPT**: Generate downloadable PDF reports and PowerPoint presentations.
-- **🔍 Search**: Live internet web search.
+### ðŸ› ï¸ What would you like to do?
+- **ðŸ’¬ Chat**: Ask me any question (science, history, sports, technology, general knowledge).
+- **ðŸ’» Coding**: Generate responsive web applications with live interactive previews in the Artifact panel.
+- **ðŸŽ¨ Vision**: Generate realistic AI images via Pollinations.ai.
+- **ðŸ“„ PDF / PPT**: Generate downloadable PDF reports and PowerPoint presentations.
+- **ðŸ” Search**: Live internet web search.
 
 Feel free to ask me anything!
 `
     }
 
-    // 3. About CortexAI
-    if (p.includes("who are you") || p.includes("what are you") || p.includes("what is cortex")) {
-        return `# 🤖 About CortexAI
+    // 3. About AlgoRiftAI
+    if (p.includes("who are you") || p.includes("what are you") || p.includes("what is algorift")) {
+        return `# ðŸ¤– About AlgoRiftAI
 
-**CortexAI** is a multi-agent system built by **Vedika**, **Tejaswini**, and **Ankit**.
+**AlgoRiftAI** is a multi-agent system built by **Vedika**, **Tejaswini**, and **Ankit**.
 
 ### Features:
 1. **Multi-Agent Router**: Routes queries to specialized agents (Coding, Chat, PPT, PDF, Vision, Web Search).
@@ -75,18 +75,18 @@ Feel free to ask me anything!
     // 4. Dynamic Live Knowledge (Wikipedia REST API - Covers all scientific, historical, cultural, technology topics)
     const knowledge = await fetchKnowledgeSummary(prompt)
     if (knowledge && knowledge.extract) {
-        return `# 💡 ${knowledge.title}
+        return `# ðŸ’¡ ${knowledge.title}
 
 ${knowledge.description ? `*${knowledge.description}*\n\n` : ''}${knowledge.extract}
 
 ${knowledge.thumbnail ? `\n![${knowledge.title}](${knowledge.thumbnail})\n` : ''}
 
-${knowledge.pageUrl ? `\n🔗 **Learn more**: [Read full article on ${knowledge.title}](${knowledge.pageUrl})` : ''}
+${knowledge.pageUrl ? `\nðŸ”— **Learn more**: [Read full article on ${knowledge.title}](${knowledge.pageUrl})` : ''}
 `
     }
 
     // 5. Intelligent general response
-    return `# 💡 CortexAI Response: "${prompt}"
+    return `# ðŸ’¡ AlgoRiftAI Response: "${prompt}"
 
 Here are key insights regarding your question:
 
@@ -95,7 +95,7 @@ Here are key insights regarding your question:
 - **Next Steps**: You can ask for a code sample, generate a presentation (PPT Agent), create a visual diagram (Vision Agent), or download a summary (PDF Agent).
 
 ---
-> 💡 *To enable open-ended generative chat for any conversational topic, you can also connect your free Groq API key in \`backend/services/agent/.env\`.*
+> ðŸ’¡ *To enable open-ended generative chat for any conversational topic, you can also connect your free Groq API key in \`backend/services/agent/.env\`.*
 `
 }
 
@@ -138,7 +138,7 @@ ${JSON.stringify(state.searchResults)}
 Answer the user using only the above search results.
 ` : ""
 
-        const systemPrompt = `You are CortexAI, an intelligent AI assistant.
+        const systemPrompt = `You are AlgoRiftAI, an intelligent AI assistant.
 
 ${searchContext}
 

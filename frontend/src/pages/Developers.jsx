@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { ArrowLeft, Code2, Cpu, ExternalLink, Globe, Heart, Layers, Sparkles, Terminal, Users, Zap } from 'lucide-react'
 import { motion } from 'motion/react'
 
@@ -14,7 +14,7 @@ function Developers({ onBack }) {
       accentText: "text-pink-400",
       avatarSeed: "Vedika",
       badge: "AI & LangGraph Specialist",
-      bio: "Spearheaded the development of the autonomous multi-agent graph architecture, intelligent intent classification, and tool-augmented LLM reasoning pipelines that power CortexAI's natural conversations.",
+      bio: "Spearheaded the development of the autonomous multi-agent graph architecture, intelligent intent classification, and tool-augmented LLM reasoning pipelines that power AlgoRiftAI's natural conversations.",
       skills: ["LangGraph", "LangChain", "Groq LPU", "Gemini API", "Prompt Engineering", "Multi-Agent State"]
     },
     {
@@ -66,14 +66,14 @@ function Developers({ onBack }) {
           className='flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/[0.08] transition-all duration-200 text-xs sm:text-sm font-medium cursor-pointer'
         >
           <ArrowLeft size={16} />
-          <span>Back to CortexAI</span>
+          <span>Back to AlgoRiftAI</span>
         </button>
 
         <div className='flex items-center gap-2'>
           <div className='w-2 h-2 rounded-full bg-emerald-400 animate-pulse' />
           <span className='text-xs font-medium text-slate-400 hidden sm:inline'>Development Team</span>
           <div className='px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300'>
-            CortexAI v2.0
+            AlgoRiftAI v2.0
           </div>
         </div>
       </header>
@@ -97,7 +97,7 @@ function Developers({ onBack }) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className='text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white'
           >
-            Meet the Minds Behind <span className='bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent'>CortexAI</span>
+            Meet the Minds Behind <span className='bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent'>AlgoRiftAI</span>
           </motion.h1>
 
           <motion.p
@@ -106,7 +106,7 @@ function Developers({ onBack }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className='text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl'
           >
-            Created with passion by <strong className='text-white'>Vedika</strong>, <strong className='text-white'>Tejaswini</strong>, and <strong className='text-white'>Ankit</strong> — building the next generation of autonomous multi-agent intelligence and interactive development workspaces.
+            Created with passion by <strong className='text-white'>Vedika</strong>, <strong className='text-white'>Tejaswini</strong>, and <strong className='text-white'>Ankit</strong> â€” building the next generation of autonomous multi-agent intelligence and interactive development workspaces.
           </motion.p>
         </div>
 
@@ -184,7 +184,7 @@ function Developers({ onBack }) {
               {/* Bottom Card Footer */}
               <div className='mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-500'>
                 <span className='flex items-center gap-1 font-medium'>
-                  <Code2 size={13} className={member.accentText} /> CortexAI Core
+                  <Code2 size={13} className={member.accentText} /> AlgoRiftAI Core
                 </span>
                 <span className='text-[11px] text-slate-600'>Engineering</span>
               </div>
@@ -204,7 +204,7 @@ function Developers({ onBack }) {
               </h2>
             </div>
             <div className='text-xs text-slate-400 max-w-sm'>
-              Vedika, Tejaswini, and Ankit designed CortexAI around a decentralized microservice topology with dedicated agent graph nodes.
+              Vedika, Tejaswini, and Ankit designed AlgoRiftAI around a decentralized microservice topology with dedicated agent graph nodes.
             </div>
           </div>
 
@@ -247,7 +247,7 @@ function Developers({ onBack }) {
               onClick={onBack ? onBack : () => { window.location.hash = ""; window.location.reload(); }}
               className='text-indigo-400 hover:text-indigo-300 underline font-medium cursor-pointer'
             >
-              Open AI Workspace →
+              Open AI Workspace â†’
             </button>
           </div>
         </footer>

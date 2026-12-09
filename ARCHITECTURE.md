@@ -1,6 +1,6 @@
-# CortexAI — System Architecture
+﻿# AlgoRiftAI â€” System Architecture
 
-CortexAI is a multi-agent AI web platform built with a **React + Vite** single-page frontend and a **Node.js / Express 5 microservices backend** orchestrated behind an API Gateway. Specialized AI workflows are powered by **LangGraph** and **LangChain** with multi-provider LLM fallback (**Groq**, **Google Gemini**, **OpenRouter**), **Redis** for sessions, sliding-window memory, and rate limiting, **MongoDB** for durable persistence, **Qdrant** for PDF vector RAG, and **AWS S3** for file/artifact storage.
+AlgoRiftAI is a multi-agent AI web platform built with a **React + Vite** single-page frontend and a **Node.js / Express 5 microservices backend** orchestrated behind an API Gateway. Specialized AI workflows are powered by **LangGraph** and **LangChain** with multi-provider LLM fallback (**Groq**, **Google Gemini**, **OpenRouter**), **Redis** for sessions, sliding-window memory, and rate limiting, **MongoDB** for durable persistence, **Qdrant** for PDF vector RAG, and **AWS S3** for file/artifact storage.
 
 ---
 
@@ -11,7 +11,7 @@ flowchart LR
     Browser["User Browser (React 19 + Vite 8)"]
 
     subgraph Edge["Frontend"]
-        FE["CortexAI Web App (:5173 / Vercel)"]
+        FE["AlgoRiftAI Web App (:5173 / Vercel)"]
     end
 
     subgraph Backend["Microservices Layer"]
@@ -76,7 +76,7 @@ flowchart LR
 
 | Service | Path | Default Port | Responsibilities | Datastores |
 | :--- | :--- | :--- | :--- | :--- |
-| **Frontend** | `frontend/` | `5173` | React 19 UI, Redux Toolkit state (`user`, `conversation`, `message`), Monaco code/artifact viewer, Firebase Google login, Razorpay checkout drawer | — |
+| **Frontend** | `frontend/` | `5173` | React 19 UI, Redux Toolkit state (`user`, `conversation`, `message`), Monaco code/artifact viewer, Firebase Google login, Razorpay checkout drawer | â€” |
 | **API Gateway** | `backend/gateway/` | `8000` | CORS policy with credentials, Morgan logging, cookie-based session verification (`protect`), `x-user-id` header injection, HTTP proxying | Redis |
 | **Auth Service** | `backend/services/auth/` | `8001` | Google/Firebase token login, guest user creation, Redis session lifecycle, user credit deduction & plan upgrades | MongoDB (`auth`), Redis |
 | **Chat Service** | `backend/services/chat/` | `8002` | Conversation CRUD (create, list, rename/update), message history persistence (text, images, artifacts) | MongoDB (`chat`) |
@@ -147,8 +147,8 @@ flowchart TD
 
 1. **Manual override**: If `state.agent` is explicitly set (and not `"auto"`), route directly to that node.
 2. **File MIME inspection**:
-   - `application/pdf` → `pdfRag`
-   - `image/*` → `imageAnalyzer`
+   - `application/pdf` â†’ `pdfRag`
+   - `image/*` â†’ `imageAnalyzer`
 3. **LLM classification**: Calls `getModel("router")` to classify the prompt into one of `chat`, `search`, `coding`, `pdf`, `ppt`, or `vision`.
 4. **Regex keyword fallback**: Used if no LLM key is available or the router call fails.
 
@@ -173,7 +173,7 @@ flowchart TD
   - **Groq**: `llama-3.3-70b-versatile`
   - **Google Gemini**: `gemini-1.5-flash`
   - **OpenRouter**: `deepseek/deepseek-chat`
-  - Each agent has a prioritized fallback chain (e.g., `coding` prefers `OpenRouter → Groq → Gemini`; `imageAnalyzer` and `pdfRag` prefer `Gemini → Groq → OpenRouter`; `chat`/`router`/`search` prefer `Groq → Gemini → OpenRouter`).
+  - Each agent has a prioritized fallback chain (e.g., `coding` prefers `OpenRouter â†’ Groq â†’ Gemini`; `imageAnalyzer` and `pdfRag` prefer `Gemini â†’ Groq â†’ OpenRouter`; `chat`/`router`/`search` prefer `Groq â†’ Gemini â†’ OpenRouter`).
 - **Conversation Memory (`config/memory.js`)**:
   - Caches the last **20** messages per `conversationId` in Redis (`messages-<conversationId>`, 24h TTL on cold hydrate from Chat Service).
 - **Message Persistence (`controllers/agent.controller.js`)**:

@@ -1,4 +1,4 @@
-import { Bot, Check, Copy, ExternalLink, FileX2, Sparkles, User, X } from 'lucide-react'
+﻿import { Bot, Check, Copy, ExternalLink, FileX2, Sparkles, User, X } from 'lucide-react'
 import React from 'react'
 import { useState } from 'react'
 import Markdown from 'react-markdown'
@@ -46,7 +46,7 @@ function MessageBubble({ role, content, images }) {
       }`}>
         {!isUser && (
           <div className='flex items-center justify-between pb-1.5 mb-2 border-b border-white/[0.06] text-[11px] text-slate-500'>
-            <span className='font-semibold text-indigo-400'>CortexAI</span>
+            <span className='font-semibold text-indigo-400'>AlgoRiftAI</span>
             <button
               onClick={copyMessage}
               className='flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-300 transition-colors cursor-pointer'

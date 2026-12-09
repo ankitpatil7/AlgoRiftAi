@@ -1,4 +1,4 @@
-import { checkAgentLimit } from "../config/agentLimit.js"
+﻿import { checkAgentLimit } from "../config/agentLimit.js"
 import { getModel } from "../config/llmModels.js"
 import { deductCredits } from "../utils/deductCredits.js"
 
@@ -17,7 +17,7 @@ export const generateCodingFallback = (state) => {
 <body>
   <div class="app-card">
     <div class="header">
-      <span class="badge">CortexAI Live Preview</span>
+      <span class="badge">AlgoRiftAI Live Preview</span>
       <h1>${title}</h1>
       <p class="subtitle">Interactive web component generated for your prompt.</p>
     </div>
@@ -29,9 +29,9 @@ export const generateCodingFallback = (state) => {
       </div>
 
       <ul id="itemList" class="item-list">
-        <li class="item"><span>⚡ Explore CortexAI Agent Capabilities</span><button class="del-btn">×</button></li>
-        <li class="item"><span>💻 Test Code and Preview Tabs</span><button class="del-btn">×</button></li>
-        <li class="item"><span>🎨 Customize styles with CSS variables</span><button class="del-btn">×</button></li>
+        <li class="item"><span>âš¡ Explore AlgoRiftAI Agent Capabilities</span><button class="del-btn">Ã—</button></li>
+        <li class="item"><span>ðŸ’» Test Code and Preview Tabs</span><button class="del-btn">Ã—</button></li>
+        <li class="item"><span>ðŸŽ¨ Customize styles with CSS variables</span><button class="del-btn">Ã—</button></li>
       </ul>
 
       <div class="stats-bar">
@@ -212,7 +212,7 @@ button:hover {
 
     const li = document.createElement('li');
     li.className = 'item';
-    li.innerHTML = '<span>' + escapeHtml(val) + '</span><button class="del-btn">×</button>';
+    li.innerHTML = '<span>' + escapeHtml(val) + '</span><button class="del-btn">Ã—</button>';
     list.appendChild(li);
     input.value = '';
     updateCount();
@@ -244,7 +244,7 @@ button:hover {
 
     return {
         ...state,
-        aiResponse: `### ✅ Code Project Generated for: "${prompt}"\n\nI have generated the interactive project files for your request. You can inspect the code in the **Code** tab on the right or toggle **Preview** to interact with the live application!`,
+        aiResponse: `### âœ… Code Project Generated for: "${prompt}"\n\nI have generated the interactive project files for your request. You can inspect the code in the **Code** tab on the right or toggle **Preview** to interact with the live application!`,
         artifacts: [
             {
                 id: Date.now(),
@@ -305,7 +305,7 @@ ${state.prompt}
 
         if (intent === "CODE_GENERATION" || !intent.startsWith("CODE_")) {
             const prompt = `
-You are CortexAI Coding Agent.
+You are AlgoRiftAI Coding Agent.
 Generate the requested project.
 
 Default stack:

@@ -1,4 +1,4 @@
-import { ExternalLink, MessageSquare, Sparkles, Users, Zap } from 'lucide-react'
+﻿import { ExternalLink, MessageSquare, Sparkles, Users, Zap } from 'lucide-react'
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { FcGoogle } from 'react-icons/fc'
@@ -26,7 +26,7 @@ function Nav({ onOpenDevelopers, onOpenGoogleLogin }) {
           <MessageSquare size={14} />
         </div>
         <div className='text-[13px] sm:text-[14px] font-semibold text-slate-200 truncate tracking-tight'>
-          {selectedConversation?.title || "CortexAI Workspace"}
+          {selectedConversation?.title || "AlgoRiftAI Workspace"}
         </div>
         {selectedConversation && (
           <div className='hidden sm:inline-flex text-[10px] font-medium text-slate-500 bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 rounded-full'>

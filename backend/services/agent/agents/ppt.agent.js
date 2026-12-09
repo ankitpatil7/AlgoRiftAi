@@ -1,4 +1,4 @@
-import { getModel } from "../config/llmModels.js"
+﻿import { getModel } from "../config/llmModels.js"
 import { generatePpt } from "../utils/generatePpt.js"
 import { getFromS3 } from "../utils/getFromS3.js"
 import { uploadToS3 } from "../utils/uploadToS3.js"
@@ -19,7 +19,7 @@ export const pptAgent = async (state) => {
 
         let data = {
             title: state.prompt.slice(0, 40),
-            subtitle: "CortexAI Presentation",
+            subtitle: "AlgoRiftAI Presentation",
             slides: [
                 {
                     title: "Executive Summary",
@@ -101,12 +101,12 @@ Topic: ${state.prompt}`
 
         return {
             ...state,
-            aiResponse: `# 📊 Presentation Generated
+            aiResponse: `# ðŸ“Š Presentation Generated
 
 **${data.title}**  
-*${data.subtitle || "Created with CortexAI"}*
+*${data.subtitle || "Created with AlgoRiftAI"}*
 
-📥 [Download PPTX Presentation](${downloadUrl})`
+ðŸ“¥ [Download PPTX Presentation](${downloadUrl})`
         }
 
     } catch (error) {

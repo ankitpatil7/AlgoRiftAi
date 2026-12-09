@@ -1,8 +1,8 @@
-# AlgoRiftAI (CortexAI) — Intelligent Multi-Agent AI Platform
+﻿# AlgoRiftAI â€” Intelligent Multi-Agent AI Platform
 
-> **Semester Project** · Full-Stack Microservices & Multi-Agent AI Workspace
+> **Semester Project** Â· Full-Stack Microservices & Multi-Agent AI Workspace
 
-**AlgoRiftAI (CortexAI)** is a unified, cloud-deployed multi-agent AI platform built with **React 19**, **Node.js / Express 5 microservices**, and **LangGraph**. Instead of switching between separate tools for conversation, web research, code generation, document Q&A, PDF/PPT creation, and image generation, a central LangGraph router classifies intent (or inspects uploaded files) and dispatches requests to specialized AI agents with multi-provider LLM fallback, Redis session/rate-limit management, and Razorpay credit billing.
+**AlgoRiftAI** is a unified, cloud-deployed multi-agent AI platform built with **React 19**, **Node.js / Express 5 microservices**, and **LangGraph**. Instead of switching between separate tools for conversation, web research, code generation, document Q&A, PDF/PPT creation, and image generation, a central LangGraph router classifies intent (or inspects uploaded files) and dispatches requests to specialized AI agents with multi-provider LLM fallback, Redis session/rate-limit management, and Razorpay credit billing.
 
 ---
 
@@ -164,34 +164,34 @@ sequenceDiagram
 
 ```text
 AlgoRiftAi/
-├── README.md                    # Project overview, team, diagrams & setup
-├── ARCHITECTURE.md              # Detailed system architecture & flows
-├── DEPLOYMENT.md                # Production deployment guide
-├── PROJECT_REPORT.md            # Academic project report
-├── vercel.json                  # Root Vercel SPA configuration
-├── render.yaml                  # Render Blueprint for multi-service deployment
-├── start-all.ps1                # Windows PowerShell launcher (all local services)
-├── start-all.bat                # Windows Command Prompt launcher
-├── frontend/                    # React + Vite web application (:5173)
-│   ├── vercel.json              # Frontend Vercel SPA configuration
-│   ├── utils/                   # Axios client (with prod fallback) & Firebase setup
-│   └── src/
-│       ├── components/          # SideBar, ChatArea, ChatInput, MessageBubble, Artifact, BillingDrawer, Modals
-│       ├── features/            # API integration modules (auth, chat, agent, billing)
-│       ├── pages/               # Home, Developers
-│       └── redux/               # userSlice, conversationSlice, messageSlice
-└── backend/
-    ├── Dockerfile               # Unified production container for Railway deployment
-    ├── start-prod.js            # Production process manager (Gateway + 4 microservices)
-    ├── docker-compose.yml       # Local Redis (:6379) & MongoDB (:27017)
-    ├── docker-compose.prod.yml  # Full containerized multi-service Compose stack
-    ├── shared/redis/            # Shared Redis client
-    ├── gateway/                 # API Gateway (:8000)
-    └── services/
-        ├── auth/                # Auth, sessions & credit management (:8001)
-        ├── chat/                # Conversations & message persistence (:8002)
-        ├── agent/               # LangGraph router & 8 AI agents (:8003)
-        └── billing/             # Razorpay order creation & verification (:8004)
+â”œâ”€â”€ README.md                    # Project overview, team, diagrams & setup
+â”œâ”€â”€ ARCHITECTURE.md              # Detailed system architecture & flows
+â”œâ”€â”€ DEPLOYMENT.md                # Production deployment guide
+â”œâ”€â”€ PROJECT_REPORT.md            # Academic project report
+â”œâ”€â”€ vercel.json                  # Root Vercel SPA configuration
+â”œâ”€â”€ render.yaml                  # Render Blueprint for multi-service deployment
+â”œâ”€â”€ start-all.ps1                # Windows PowerShell launcher (all local services)
+â”œâ”€â”€ start-all.bat                # Windows Command Prompt launcher
+â”œâ”€â”€ frontend/                    # React + Vite web application (:5173)
+â”‚   â”œâ”€â”€ vercel.json              # Frontend Vercel SPA configuration
+â”‚   â”œâ”€â”€ utils/                   # Axios client (with prod fallback) & Firebase setup
+â”‚   â””â”€â”€ src/
+â”‚       â”œâ”€â”€ components/          # SideBar, ChatArea, ChatInput, MessageBubble, Artifact, BillingDrawer, Modals
+â”‚       â”œâ”€â”€ features/            # API integration modules (auth, chat, agent, billing)
+â”‚       â”œâ”€â”€ pages/               # Home, Developers
+â”‚       â””â”€â”€ redux/               # userSlice, conversationSlice, messageSlice
+â””â”€â”€ backend/
+    â”œâ”€â”€ Dockerfile               # Unified production container for Railway deployment
+    â”œâ”€â”€ start-prod.js            # Production process manager (Gateway + 4 microservices)
+    â”œâ”€â”€ docker-compose.yml       # Local Redis (:6379) & MongoDB (:27017)
+    â”œâ”€â”€ docker-compose.prod.yml  # Full containerized multi-service Compose stack
+    â”œâ”€â”€ shared/redis/            # Shared Redis client
+    â”œâ”€â”€ gateway/                 # API Gateway (:8000)
+    â””â”€â”€ services/
+        â”œâ”€â”€ auth/                # Auth, sessions & credit management (:8001)
+        â”œâ”€â”€ chat/                # Conversations & message persistence (:8002)
+        â”œâ”€â”€ agent/               # LangGraph router & 8 AI agents (:8003)
+        â””â”€â”€ billing/             # Razorpay order creation & verification (:8004)
 ```
 
 ---
@@ -212,9 +212,9 @@ AlgoRiftAi/
 
 | Plan ID | Name | Price (INR) | Credits | Validity |
 | :--- | :--- | :--- | :--- | :--- |
-| `free` | Free | `₹0` | `100` | `30` days |
-| `starter` | Starter | `₹199` | `500` | `30` days |
-| `pro` | Pro | `₹499` | `1000` | `30` days |
+| `free` | Free | `â‚¹0` | `100` | `30` days |
+| `starter` | Starter | `â‚¹199` | `500` | `30` days |
+| `pro` | Pro | `â‚¹499` | `1000` | `30` days |
 
 ---
 
@@ -286,25 +286,25 @@ Create `.env` files in each folder (all `.env` files are git-ignored):
 Ensure Docker Desktop is running, then either run `.\start-all.ps1` on Windows or open 7 VS Code terminals from the repository root:
 
 ```powershell
-# Terminal 1 — Redis & MongoDB
+# Terminal 1 â€” Redis & MongoDB
 cd backend; docker compose up -d
 
-# Terminal 2 — API Gateway (:8000)
+# Terminal 2 â€” API Gateway (:8000)
 cd backend\gateway; npm install; npm run dev
 
-# Terminal 3 — Auth Service (:8001)
+# Terminal 3 â€” Auth Service (:8001)
 cd backend\services\auth; npm install; npm run dev
 
-# Terminal 4 — Chat Service (:8002)
+# Terminal 4 â€” Chat Service (:8002)
 cd backend\services\chat; npm install; npm run dev
 
-# Terminal 5 — Agent Service (:8003)
+# Terminal 5 â€” Agent Service (:8003)
 cd backend\services\agent; npm install; npm run dev
 
-# Terminal 6 — Billing Service (:8004)
+# Terminal 6 â€” Billing Service (:8004)
 cd backend\services\billing; npm install; npm run dev
 
-# Terminal 7 — Frontend (:5173)
+# Terminal 7 â€” Frontend (:5173)
 cd frontend; npm install; npm run dev
 ```
 

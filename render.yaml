@@ -1,6 +1,6 @@
-services:
+﻿services:
   - type: web
-    name: cortexai-gateway
+    name: AlgoRiftAI-gateway
     env: docker
     dockerContext: backend
     dockerfilePath: backend/gateway/Dockerfile
@@ -9,22 +9,22 @@ services:
       - key: PORT
         value: 8000
       - key: AUTH_SERVICE
-        value: http://cortexai-auth:8001
+        value: http://AlgoRiftAI-auth:8001
       - key: CHAT_SERVICE
-        value: http://cortexai-chat:8002
+        value: http://AlgoRiftAI-chat:8002
       - key: AGENT_SERVICE
-        value: http://cortexai-agent:8003
+        value: http://AlgoRiftAI-agent:8003
       - key: BILLING_SERVICE
-        value: http://cortexai-billing:8004
+        value: http://AlgoRiftAI-billing:8004
       - key: FRONTEND_URL
-        value: https://cortexai.vercel.app
+        value: https://AlgoRiftAI.vercel.app
       - key: REDIS_URL
         sync: false
       - key: NODE_ENV
         value: production
 
   - type: pserv
-    name: cortexai-auth
+    name: AlgoRiftAI-auth
     env: docker
     dockerContext: backend
     dockerfilePath: backend/services/auth/Dockerfile
@@ -40,7 +40,7 @@ services:
         value: production
 
   - type: pserv
-    name: cortexai-chat
+    name: AlgoRiftAI-chat
     env: docker
     dockerContext: backend
     dockerfilePath: backend/services/chat/Dockerfile
@@ -56,7 +56,7 @@ services:
         value: production
 
   - type: pserv
-    name: cortexai-agent
+    name: AlgoRiftAI-agent
     env: docker
     dockerContext: backend
     dockerfilePath: backend/services/agent/Dockerfile
@@ -69,14 +69,14 @@ services:
       - key: REDIS_URL
         sync: false
       - key: CHAT_SERVICE
-        value: http://cortexai-chat:8002
+        value: http://AlgoRiftAI-chat:8002
       - key: AUTH_SERVICE
-        value: http://cortexai-auth:8001
+        value: http://AlgoRiftAI-auth:8001
       - key: NODE_ENV
         value: production
 
   - type: pserv
-    name: cortexai-billing
+    name: AlgoRiftAI-billing
     env: docker
     dockerContext: backend
     dockerfilePath: backend/services/billing/Dockerfile
@@ -87,6 +87,6 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: AUTH_SERVICE
-        value: http://cortexai-auth:8001
+        value: http://AlgoRiftAI-auth:8001
       - key: NODE_ENV
         value: production

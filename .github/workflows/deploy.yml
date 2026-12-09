@@ -1,4 +1,4 @@
-name: cortex ai deployment
+﻿name: AlgoRiftAI deployment
 
 on:
  push:

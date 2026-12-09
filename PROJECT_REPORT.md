@@ -1,11 +1,11 @@
-# CORTEXAI — Artificial Intelligence Multi-Agent Platform
+﻿# AlgoRiftAI â€” Artificial Intelligence Multi-Agent Platform
 
 ## Project Report
 
 ### A. Claude Prompt for Generating or Expanding This Report
 
 ```text
-You are an academic technical-report writer and software architect. Using the project information below, create a polished college/university project report for CortexAI. Preserve the factual details and clearly distinguish implemented features from proposed enhancements. Do not invent database collections, API endpoints, test cases, screenshots, or performance results.
+You are an academic technical-report writer and software architect. Using the project information below, create a polished college/university project report for AlgoRiftAI. Preserve the factual details and clearly distinguish implemented features from proposed enhancements. Do not invent database collections, API endpoints, test cases, screenshots, or performance results.
 
 Project name: AlgoRiftAI
 Project purpose: A multi-agent AI web platform for chat, internet search, coding assistance, PDF question answering, image analysis, image generation, PDF creation, and PowerPoint creation.
@@ -45,14 +45,14 @@ Generate the following sections:
 14. References
 15. Appendices: Tech Stack, API Overview, Environment Variables, Screenshots Guide, and Viva Questions
 
-Use formal language suitable for submission, present diagrams in Mermaid or text, and include sample input/output descriptions where useful. Do not fabricate implementation evidence or numerical benchmark results. Add a testing-results column stating “verified if project execution and automated tests are available; otherwise to be tested.” End with the exact suggested title page title: “AlgoRiftAI — Intelligent Multi-Agent AI Platform”.
+Use formal language suitable for submission, present diagrams in Mermaid or text, and include sample input/output descriptions where useful. Do not fabricate implementation evidence or numerical benchmark results. Add a testing-results column stating â€œverified if project execution and automated tests are available; otherwise to be tested.â€ End with the exact suggested title page title: â€œAlgoRiftAI â€” Intelligent Multi-Agent AI Platformâ€.
 ```
 
 ---
 
 ## Cover Page
 
-**Project Title:** CortexAI — Intelligent Multi-Agent AI Platform
+**Project Title:** AlgoRiftAI â€” Intelligent Multi-Agent AI Platform
 
 **Submitted by:** ______________________________  
 **Roll Number / Registration Number:** ______________________________  
@@ -66,7 +66,7 @@ Use formal language suitable for submission, present diagrams in Mermaid or text
 
 ## Certificate
 
-This is to certify that the project report entitled **“CortexAI — Intelligent Multi-Agent AI Platform”** submitted by ______________________________ in partial fulfilment of the requirements is a record of the project work carried out under my supervision.
+This is to certify that the project report entitled **â€œAlgoRiftAI â€” Intelligent Multi-Agent AI Platformâ€** submitted by ______________________________ in partial fulfilment of the requirements is a record of the project work carried out under my supervision.
 
 **Guide Signature:** ____________________  
 **Head of Department Signature:** ____________________  
@@ -89,7 +89,7 @@ I sincerely thank my project guide, faculty members, department, and institution
 
 ## Abstract
 
-CortexAI is an intelligent, web-based, multi-agent application designed to provide access to several AI capabilities through one unified interface. The platform combines general conversation, current-information search, code generation and debugging assistance, PDF document question answering, image analysis, image generation, PDF generation, and presentation-generation workflows. It uses a React single-page frontend and a Node.js microservice backend protected by a gateway. LangGraph is used to route a user request to the most suitable specialized agent. The system also supports user authentication, conversation history, generated artifacts, file uploads, usage credits, rate limiting, subscriptions or plans, and Razorpay payment processing. MongoDB stores durable application data, Redis supports rate limiting and short-term conversation memory, Qdrant supports vector retrieval for document RAG, and AWS S3 stores uploaded/generated objects where configured. The architecture separates concerns and allows individual services or agents to be added without changing the complete platform.
+AlgoRiftAI is an intelligent, web-based, multi-agent application designed to provide access to several AI capabilities through one unified interface. The platform combines general conversation, current-information search, code generation and debugging assistance, PDF document question answering, image analysis, image generation, PDF generation, and presentation-generation workflows. It uses a React single-page frontend and a Node.js microservice backend protected by a gateway. LangGraph is used to route a user request to the most suitable specialized agent. The system also supports user authentication, conversation history, generated artifacts, file uploads, usage credits, rate limiting, subscriptions or plans, and Razorpay payment processing. MongoDB stores durable application data, Redis supports rate limiting and short-term conversation memory, Qdrant supports vector retrieval for document RAG, and AWS S3 stores uploaded/generated objects where configured. The architecture separates concerns and allows individual services or agents to be added without changing the complete platform.
 
 **Keywords:** Multi-Agent System, Large Language Models, LangGraph, Retrieval-Augmented Generation, React, Node.js, Microservices, MongoDB, Redis, AI Coding Assistant.
 
@@ -99,7 +99,7 @@ CortexAI is an intelligent, web-based, multi-agent application designed to provi
 
 ### 1.1 Project Overview
 
-Users increasingly require conversational assistance for general questions, web research, software development, document understanding, image analysis, and document creation. Existing tools are often provided as separate applications with different interfaces and workflows. CortexAI proposes a unified platform in which a central router identifies user intent and transfers the request to a specialized agent. The frontend presents chat, file attachment, conversation history, generated code, images, PDFs, presentations, previews, login, plans, and billing.
+Users increasingly require conversational assistance for general questions, web research, software development, document understanding, image analysis, and document creation. Existing tools are often provided as separate applications with different interfaces and workflows. AlgoRiftAI proposes a unified platform in which a central router identifies user intent and transfers the request to a specialized agent. The frontend presents chat, file attachment, conversation history, generated code, images, PDFs, presentations, previews, login, plans, and billing.
 
 ### 1.2 Problem Statement
 
@@ -134,7 +134,7 @@ The implemented scope includes authentication, guest access, chat sessions, agen
 
 ### 2.1 Large Language Models
 
-Large Language Models (LLMs) generate natural-language or structured output based on a prompt. CortexAI configures Groq, Gemini, and OpenRouter models and applies provider fallback according to agent type.
+Large Language Models (LLMs) generate natural-language or structured output based on a prompt. AlgoRiftAI configures Groq, Gemini, and OpenRouter models and applies provider fallback according to agent type.
 
 ### 2.2 Prompt Engineering and Intent Classification
 
@@ -142,7 +142,7 @@ The platform uses structured prompts for routing and agent-specific tasks. The C
 
 ### 2.3 AI Agents
 
-An agent is a processing workflow focused on a bounded task. CortexAI implements chat, search, coding, PDF, PowerPoint, vision, PDF-RAG, and image-analysis agents.
+An agent is a processing workflow focused on a bounded task. AlgoRiftAI implements chat, search, coding, PDF, PowerPoint, vision, PDF-RAG, and image-analysis agents.
 
 ### 2.4 LangGraph Workflow
 
@@ -158,7 +158,7 @@ Independent Auth, Chat, Agent, and Billing services reduce coupling. An API gate
 
 ### 2.7 Existing Work and Comparison
 
-| Requirement | Traditional Separate Tools | CortexAI |
+| Requirement | Traditional Separate Tools | AlgoRiftAI |
 |---|---|---|
 | General chat | Different chat applications | Unified chat interface |
 | Coding | Separate IDE or coding assistant | Coding agent and artifact preview |
@@ -433,7 +433,7 @@ The project should be tested using unit, integration, API, UI, security, and dep
 | Protected route | Request without session | Access denied/redirected | To be verified |
 | Chat agent | General question | Text response returned and saved | To be verified |
 | Search agent | Latest-information query | Search workflow invoked | Requires valid search provider and key |
-| Coding agent generation | “Create a responsive calculator” | HTML/CSS/JavaScript artifact returned | To be verified |
+| Coding agent generation | â€œCreate a responsive calculatorâ€ | HTML/CSS/JavaScript artifact returned | To be verified |
 | Coding agent fallback | No model API key | Valid fallback project returned | Implemented; runtime to verify |
 | PDF upload | Upload valid PDF | PDF is routed to PDF RAG | Requires PDF and vector configuration |
 | Image upload | Upload image | Image is routed to Image Analyzer | Requires Gemini/other configured provider |
@@ -464,7 +464,7 @@ The start script starts Docker Compose, the frontend, gateway, Auth, Agent, Bill
 
 ## 7. Conclusion
 
-CortexAI demonstrates how multiple AI capabilities can be combined into one secure multi-agent application. A central router identifies intent and forwards work to specialized LangGraph nodes. The system supports authenticated accounts, guest access, persistent chat, code previews and generated artifacts, document understanding, image processing, image generation, document generation, rate limits, credits, plans, and payment verification. The microservice architecture enables independent deployment and future expansion. However, runtime verification depends on MongoDB, Redis, provider API keys, optional S3/Qdrant configuration, Firebase credentials, and Razorpay credentials.
+AlgoRiftAI demonstrates how multiple AI capabilities can be combined into one secure multi-agent application. A central router identifies intent and forwards work to specialized LangGraph nodes. The system supports authenticated accounts, guest access, persistent chat, code previews and generated artifacts, document understanding, image processing, image generation, document generation, rate limits, credits, plans, and payment verification. The microservice architecture enables independent deployment and future expansion. However, runtime verification depends on MongoDB, Redis, provider API keys, optional S3/Qdrant configuration, Firebase credentials, and Razorpay credentials.
 
 ## 8. Future Scope
 
@@ -486,18 +486,18 @@ CortexAI demonstrates how multiple AI capabilities can be combined into one secu
 
 ## References
 
-1. React Documentation — https://react.dev/
-2. Vite Documentation — https://vite.dev/
-3. Redux Toolkit Documentation — https://redux-toolkit.js.org/
-4. Node.js Documentation — https://nodejs.org/
-5. Express.js Documentation — https://expressjs.com/
-6. MongoDB and Mongoose Documentation — https://mongoosejs.com/
-7. Redis Documentation — https://redis.io/docs/
-8. LangChain.js and LangGraph.js Documentation — https://js.langchain.com/
-9. Firebase Authentication Documentation — https://firebase.google.com/docs/auth
-10. Razorpay Standard Checkout Documentation — https://razorpay.com/docs/payments/
-11. AWS S3 Documentation — https://docs.aws.amazon.com/s3/
-12. Qdrant Documentation — https://qdrant.tech/documentation/
+1. React Documentation â€” https://react.dev/
+2. Vite Documentation â€” https://vite.dev/
+3. Redux Toolkit Documentation â€” https://redux-toolkit.js.org/
+4. Node.js Documentation â€” https://nodejs.org/
+5. Express.js Documentation â€” https://expressjs.com/
+6. MongoDB and Mongoose Documentation â€” https://mongoosejs.com/
+7. Redis Documentation â€” https://redis.io/docs/
+8. LangChain.js and LangGraph.js Documentation â€” https://js.langchain.com/
+9. Firebase Authentication Documentation â€” https://firebase.google.com/docs/auth
+10. Razorpay Standard Checkout Documentation â€” https://razorpay.com/docs/payments/
+11. AWS S3 Documentation â€” https://docs.aws.amazon.com/s3/
+12. Qdrant Documentation â€” https://qdrant.tech/documentation/
 
 ---
 

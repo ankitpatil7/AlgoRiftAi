@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+﻿import React, { useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import MessageBubble from './MessageBubble'
 import LoadingAnimation from './LoadingAnimation'
@@ -75,7 +75,7 @@ function MessageList() {
               <h1 className='text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center justify-center gap-2'>
                 <span>Welcome to</span>
                 <span className='bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent'>
-                  CortexAI
+                  AlgoRiftAI
                 </span>
               </h1>
               <p className='text-xs sm:text-sm text-slate-400 leading-relaxed'>
