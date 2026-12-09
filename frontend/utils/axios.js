@@ -1,6 +1,11 @@
 import axios from "axios";
 
-const serverUrl = (import.meta.env.VITE_SERVER_URL || "").trim();
+const DEFAULT_PROD_SERVER_URL = "https://backend-production-756140fb.up.railway.app";
+
+const serverUrl = (
+  import.meta.env.VITE_SERVER_URL ||
+  (import.meta.env.PROD ? DEFAULT_PROD_SERVER_URL : "")
+).trim();
 
 const api = axios.create({
   baseURL: serverUrl,
