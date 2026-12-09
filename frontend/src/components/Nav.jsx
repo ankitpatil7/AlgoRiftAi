@@ -2,6 +2,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { FcGoogle } from 'react-icons/fc'
+import { FaGithub } from 'react-icons/fa'
 
 function Nav({ onOpenDevelopers, onOpenGoogleLogin }) {
   const { selectedConversation } = useSelector(state => state.conversation)
@@ -62,6 +63,19 @@ function Nav({ onOpenDevelopers, onOpenGoogleLogin }) {
             <FcGoogle size={13} className='shrink-0' />
           </div>
         )}
+
+        {/* GitHub Repo Button */}
+        <a
+          href='https://github.com/ankitpatil7/AlgoRiftAi'
+          target='_blank'
+          rel='noopener noreferrer'
+          className='flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 hover:text-white border border-white/[0.1] hover:border-white/[0.22] transition-all duration-200 text-xs font-semibold cursor-pointer no-underline'
+          title='View AlgoRiftAI on GitHub'
+        >
+          <FaGithub size={14} />
+          <span className='hidden sm:inline'>GitHub</span>
+          <ExternalLink size={11} className='text-slate-400 hidden md:inline' />
+        </a>
 
         {/* Developers Page Button */}
         <button

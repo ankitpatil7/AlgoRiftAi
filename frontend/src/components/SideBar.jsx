@@ -11,6 +11,7 @@ import logOut from '../features/logOut'
 import { setUserdata } from '../redux/userSlice'
 import BillingDrawer from './BillingDrawer'
 import { FcGoogle } from 'react-icons/fc'
+import { FaGithub } from 'react-icons/fa'
 
 function SideBar({ onOpenDevelopers, onOpenGoogleLogin }) {
     const [collapsed, setCollapsed] = useState(false)
@@ -190,8 +191,25 @@ function SideBar({ onOpenDevelopers, onOpenGoogleLogin }) {
 
                 <div className='mx-2.5 h-px bg-white/[0.06]' />
                 
-                {/* Developers Team Link */}
-                <div className='px-3.5 pt-3 pb-1'>
+                {/* GitHub & Developers Links */}
+                <div className='px-3.5 pt-3 pb-1 space-y-2'>
+                    <a
+                        href='https://github.com/ankitpatil7/AlgoRiftAi'
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.18] text-slate-200 hover:text-white transition-all duration-200 cursor-pointer group no-underline'
+                    >
+                        <div className='flex items-center gap-2.5 min-w-0'>
+                            <div className='w-7 h-7 rounded-lg bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-white group-hover:scale-105 transition-transform shrink-0'>
+                                <FaGithub size={14} />
+                            </div>
+                            <div className='text-left min-w-0'>
+                                <div className='text-xs font-semibold text-slate-100'>GitHub Repo</div>
+                                <div className='text-[10.5px] text-slate-400 truncate'>ankitpatil7/AlgoRiftAi</div>
+                            </div>
+                        </div>
+                        <ExternalLink size={12} className='text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0' />
+                    </a>
                     <button
                         onClick={() => {
                             if (onOpenDevelopers) onOpenDevelopers()

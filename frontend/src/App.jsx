@@ -4,9 +4,12 @@ import Developers from './pages/Developers'
 import getCurrentUser from './features/getCurrentUser'
 import { useDispatch } from 'react-redux'
 import { setUserdata } from './redux/userSlice'
+import SplashLoader from './components/SplashLoader'
+import { AnimatePresence } from 'motion/react'
 
 function App() {
   const dispatch = useDispatch()
+  const [showSplash, setShowSplash] = useState(true)
   const [currentView, setCurrentView] = useState(() => {
     return window.location.hash === '#/developers' || window.location.pathname === '/developers' ? 'developers' : 'chat'
   })
@@ -47,6 +50,10 @@ function App() {
 
   return (
     <>
+      <AnimatePresence>
+        {showSplash && <SplashLoader onComplete={() => setShowSplash(false)} />}
+      </AnimatePresence>
+
       {currentView === 'developers' ? (
         <Developers onBack={() => navigateTo('chat')} />
       ) : (
