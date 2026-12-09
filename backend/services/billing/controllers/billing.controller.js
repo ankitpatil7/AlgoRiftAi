@@ -13,6 +13,10 @@ export const createOrder = async (req, res) => {
             return res.status(404).json({ message: "plan not found" })
         }
 
+        if (!razorpay) {
+            return res.status(503).json({ message: "Billing is not configured yet (missing Razorpay keys)." })
+        }
+
         const order = await razorpay.orders.create({
             amount: selectedPlan.amount * 100,
             currency: "INR",

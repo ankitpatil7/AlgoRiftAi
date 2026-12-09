@@ -12,7 +12,7 @@ export const searchAgent = async (state) => {
         }
 
         let results = null
-        if (process.env.TAVILY_API_KEY && !process.env.TAVILY_API_KEY.includes("add your")) {
+        if (searchTool && process.env.TAVILY_API_KEY && !process.env.TAVILY_API_KEY.includes("add your")) {
             try {
                 results = await searchTool.invoke({
                     query: state.prompt

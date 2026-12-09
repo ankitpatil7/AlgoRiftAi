@@ -1,7 +1,17 @@
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
-import dotenv from "dotenv"
-dotenv.config()
+import dotenv from "dotenv";
+dotenv.config();
 
-export const embeddings = new GoogleGenerativeAIEmbeddings({
-  model: "gemini-embedding-001"
-});
+let embeddings = null;
+
+if (process.env.GOOGLE_API_KEY && !process.env.GOOGLE_API_KEY.toLowerCase().includes("add ")) {
+  try {
+    embeddings = new GoogleGenerativeAIEmbeddings({
+      model: "gemini-embedding-001",
+    });
+  } catch (err) {
+    console.warn("Embeddings init warning:", err.message);
+  }
+}
+
+export { embeddings };
